@@ -30,7 +30,7 @@ function markerFor(item: Place, selected: boolean) {
   const icon=L.divIcon({
     className:'point-icon',
     html:`<span style="--pin:${poiColor(item)}" class="map-pin ${position.precision === 'area' ? 'approx' : 'exact'} ${verified(item) ? '' : 'unverified'} ${selected ? 'selected' : ''}">${poiIcon(poiType(item))}</span>`,
-    iconSize:[32,32],iconAnchor:[16,16],
+    iconSize:[40,40],iconAnchor:[20,20],
   })
   return L.marker(toLeaflet(position.x,position.y),{icon,title:item.zh,alt:item.zh,riseOnHover:true,zIndexOffset:selected ? 1000 : 0})
 }
